@@ -1,0 +1,70 @@
+#VRML_SIM R2025a utf8
+WorldInfo {
+  basicTimeStep 16
+  coordinateSystem "NUE"
+}
+
+Viewpoint {
+  orientation -0.3 1 0 0.7
+  position 0 300 600
+  description "Top view of F1 Bahrain Circuit"
+}
+
+# ------------------------------------------------------------
+# Embedded PROTO: F1BahrainCircuit (no external .proto needed)
+# Place this world file and f1_bahrain_lowpoly_circuit.glb in the SAME folder.
+# ------------------------------------------------------------
+PROTO F1BahrainCircuit [
+  field SFVec3f    translation    0 0 0
+  field SFRotation rotation       0 1 0 0
+  field SFVec3f    scale          1 1 1
+  field SFString   name           "F1BahrainCircuit"
+  field SFBool     castShadows    TRUE
+  field SFBool     isPickable     TRUE
+  field SFString   textureFilter  "default"
+  field SFNode     appearance     NULL
+  field SFNode     boundingObject NULL
+  field SFNode     physics        NULL
+  field SFFloat    coulombFriction 1.0
+  field SFFloat    bounce          0.0
+] {
+  Solid {
+    name        IS name
+    translation IS translation
+    rotation    IS rotation
+    scale       IS scale
+
+    children [
+      Shape {
+        appearance IS appearance
+        geometry Mesh {
+          # GLB must be next to THIS world file
+          url [ "f1_bahrain_lowpoly_circuit.glb" ]
+          textureFiltering IS textureFilter
+        }
+        castShadows IS castShadows
+        isPickable  IS isPickable
+      }
+      ContactProperties {
+        coulombFriction IS coulombFriction
+        bounce IS bounce
+      }
+    ]
+    boundingObject IS boundingObject
+    physics        IS physics
+  }
+}
+
+# ------------------------------------------------------------
+# Instance
+# ------------------------------------------------------------
+F1BahrainCircuit {
+  translation 0 0 0
+  rotation 0 1 0 0
+  scale 1 1 1
+  name "BahrainTrack"
+  # Uncomment for quick flat collider under the whole track:
+  # boundingObject Box { size 1200 0.5 1200 }
+  # physics Physics { mass 10000 }
+  # coulombFriction 1.2
+}

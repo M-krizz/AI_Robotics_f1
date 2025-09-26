@@ -1,0 +1,34 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "../protos/f1_Circuit_Bahrain.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.007499883154965704 0.0005952573509503477 0.9999716983101812 4.092912553911934e-06
+  position 0 0 0
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 1000 1000
+}
+DirectionalLight {
+  direction -1 -1 -0.3
+  castShadows TRUE
+}
+F1_Circuit_Bahrain {
+  rotation 0 0 1 -1.5707953071795862
+  appearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "../assets/circuits/Material.9128_0.png"
+      ]
+    }
+  }
+}

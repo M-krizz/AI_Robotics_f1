@@ -1,0 +1,64 @@
+#VRML_SIM R2023b utf8
+# ------------------------------------------------------------
+# F1 Bahrain Low-Poly Circuit
+# Usage:
+#   - Put this .proto file and f1_bahrain_lowpoly_circuit.glb
+#     in the same directory (e.g., projects/f1/protos/).
+#   - Add "F1BahrainCircuit { }" to your world.
+# Notes:
+#   - By default this is a visual-only static object.
+#   - If you need collisions/physics, set boundingObject/physics.
+# ------------------------------------------------------------
+
+PROTO F1BahrainCircuit [
+  # Placement
+  field SFVec3f    translation    0 0 0
+  field SFRotation rotation       0 1 0 0
+  field SFVec3f    scale          1 1 1
+  field SFString   name           "F1BahrainCircuit"
+
+  # Visual
+  field SFBool     castShadows    TRUE
+  field SFBool     isPickable     TRUE
+  field SFString   textureFilter  "default"   # "default" | "nearest" | "linear"
+  field SFNode     appearance     NULL        # PBRAppearance { ... } to override GLB materials
+
+  # Physics / Collision (optional)
+  field SFNode     boundingObject NULL        # e.g., Box { size ... } or Mesh { url [...] }
+  field SFNode     physics        NULL        # e.g., Physics { mass 10000 }
+
+  # Optional: contact/friction tuning (applies if boundingObject != NULL)
+  field SFFloat    coulombFriction 1.0
+  field SFFloat    bounce          0.0
+] {
+  Solid {
+    name        IS name
+    translation IS translation
+    rotation    IS rotation
+    scale       IS scale
+
+    children [
+      # Visual mesh from GLB (embedded materials unless 'appearance' is provided)
+      Shape {
+        appearance IS appearance
+        geometry Mesh {
+          url [ "f1_bahrain_lowpoly_circuit.glb" ]
+          textureFiltering IS textureFilter
+        }
+        castShadows IS castShadows
+        isPickable  IS isPickable
+      }
+
+      # If you enable collisions (set boundingObject), these contact properties apply
+      ContactProperties {
+        # Works only when a boundingObject is defined
+        coulombFriction IS coulombFriction
+        bounce IS bounce
+      }
+    ]
+
+    # Collision & physics (provide from Scene Tree or set in the node)
+    boundingObject IS boundingObject
+    physics        IS physics
+  }
+}
